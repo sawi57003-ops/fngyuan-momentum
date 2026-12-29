@@ -1,4 +1,5 @@
 // Fngyuan Momentum — conservative clip strategy for predicted-stocks-week-01.
+// Authored for this entry: small diversified clips, low exposure, steady MPPM(gamma=10) over lottery variance.
 // Sandbox entrypoint (program/v1, Node 22, standard library only).
 // Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
 // Live trading runs on your own infrastructure using node/bot.mjs;
