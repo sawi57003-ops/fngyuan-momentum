@@ -28,3 +28,14 @@ Start your AI agent's build session at or after the competition opens: a session
 5. **Objective**: Maximize annualized `MPPM(gamma = 10)` (`252` periods/year) and minimize `max_drawdown`.
    Avoid high-leverage lottery variance: `gamma = 10` applies a steep `(gamma / 2) * sigma^2` variance penalty and
    scores any liquidation at `-100`.
+
+## Strategy: Fngyuan Momentum
+
+`node/bot.mjs` implements a conservative clip strategy for
+`MPPM(gamma = 10)`: poll every 300 seconds, price SPY/AAPL/NVDA from an
+external feed, target roughly 3% of equity per symbol, buy in $500 market
+clips while below target, and trim a $500 clip above roughly 5% of
+equity. Low, diversified exposure across three liquid names is deliberate
+— steady risk-adjusted return over concentrated variance. Orders are
+tagged `mf1.<commit8>.<n>`. The sandbox entrypoint `main.ts` only copies
+`PREDICTED.json` to `/output/PREDICTED.json`, with no network or secrets.
