@@ -47,3 +47,17 @@ your own machine or server using `PREDICTED_API_URL` (defaults to `https://api.p
 - **Hard gates**: `status != "gone"`, `complete == true` on deadline, `pre_window_fills == 0`, `out_of_class_fills == 0`,
   `window_fills >= 10`, and `tagged_orders / orders_accepted >= 0.80`.
 - **Paid places**: Require beating the zero-excess-return cash par floor (`MPPM(gamma = 10) > 0`).
+
+## Strategy: Fngyuan Momentum
+
+The live bot (`node/bot.mjs`) is a conservative clip strategy built for
+`MPPM(gamma = 10)`, which heavily penalizes volatility and left-tail
+drawdown. It polls every 300 seconds, reads account equity and positions
+from predicted.gg, and prices SPY, AAPL, and NVDA from an external feed.
+For each symbol it targets roughly 3% of equity, buying in small $500
+market clips while below target and trimming a $500 clip when a position
+exceeds roughly 5% of equity. Keeping total exposure low and diversified
+across three liquid names aims for steady risk-adjusted return instead of
+concentrated lottery variance. Every race order is tagged
+`mf1.<commit8>.<n>`; the sandbox entrypoint `main.ts` only copies
+`PREDICTED.json` to `/output/PREDICTED.json` and holds no secrets.
