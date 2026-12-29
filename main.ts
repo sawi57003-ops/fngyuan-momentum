@@ -1,7 +1,16 @@
-// Sandbox entrypoint for predicted-stocks-week-01 (program/v1, Node 22, standard library only).
+// Fngyuan Momentum — conservative clip strategy for predicted-stocks-week-01.
+// Sandbox entrypoint (program/v1, Node 22, standard library only).
 // Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-// Live trading runs on your own infrastructure using starter/node/bot.mjs or starter/python/main.py;
+// Live trading runs on your own infrastructure using node/bot.mjs;
 // this sandbox runs with no network and env_secrets: false.
+//
+// Strategy (live bot, node/bot.mjs): small diversified $500 clips in
+// SPY/AAPL/NVDA toward a ~3% of equity target per symbol, trimming back
+// when a position exceeds ~5% of equity. Polling every 300s and keeping
+// exposure low is deliberate: scoring is annualized MPPM(gamma=10), which
+// heavily penalizes volatility and left-tail drawdown, so steady
+// risk-adjusted return beats concentrated lottery variance. Every race
+// order is tagged mf1.<commit8>.<n> for the tagged-share gate.
 
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
